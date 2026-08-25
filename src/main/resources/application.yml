@@ -1,0 +1,57 @@
+spring:
+    application:
+        name: Session11_B1
+
+    datasource:
+        driver-class-name: org.postgresql.Driver
+        username: postgres.yvpzrytmlwbebfgpdwak
+        password: admin123@77.com
+        url: jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres?sslmode=require
+
+    jpa:
+        hibernate:
+            ddl-auto: update
+        open-in-view: false
+
+    ai:
+      openai:
+          api-key: ${OPENROUTER_API_KEY}
+          base-url: https://openrouter.ai/api/v1
+          chat:
+              temperature: 0.3
+              model: gpt-4o-mini
+      vectorstore:
+          pgvector:
+              initialize-schema: true
+              distance-type: cosine_distance
+              index-type: hnsw
+              dimensions: 1536
+    management:
+        endpoints:
+            web:
+                exposure:
+                    include: health,info,prometheus
+            otlp:
+                metrics:
+                    export:
+                        enabled: false
+            metrics:
+                export:
+                    otlp:
+                        enabled: false
+            tracing:
+                sampling:
+                    probability: 1.0
+
+        otel:
+            exporter:
+                otlp:
+                    endpoint: http://localhost:3000/api/public/otel
+                    headers:
+                        Authorization: "Basic ${https://jp.cloud.langfuse.com}"
+                        x-langfuse-ingestion-version: "4"
+
+        langfuse:
+            host: http://localhost:3000
+            public-key: ${LANGFUSE_PUBLIC_KEY}
+            secret-key: ${LANGFUSE_SECRET_KEY}
